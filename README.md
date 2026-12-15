@@ -2,11 +2,15 @@
 
 Job management for **Plumbline Renovation Co.**, a fictional home-improvement contractor. Build an estimate room by room, turn it into an invoice, take payments, track change orders, and see whether each job is hitting its margin.
 
+**Live demo:** [trueline-iota.vercel.app](https://trueline-iota.vercel.app)
+
 It's a portfolio demo. There's no backend: everything runs in the browser and is saved to localStorage. **Reset demo** in the header restores the sample company.
 
-> [Screenshot: job board]
-> [Screenshot: estimate → invoice → receipt]
-> [Screenshot: margin dashboard]
+![Job board](docs/screenshots/board.png)
+
+![Estimate built room by room](docs/screenshots/job.png)
+
+![Margin dashboard](docs/screenshots/margins.png)
 
 ## What it does
 
@@ -57,6 +61,14 @@ flowchart LR
 - **Money is integer cents.** Cost and markup are kept separate on every line, so margin can always be computed.
 - **Derive, don't store.** Totals, balance, paid-in-full, the Estimate/Invoice/Receipt label and margins are all calculated from stored facts.
 - **The store is thin.** Actions call domain functions, write the result, and append an event.
+
+## How I built this
+
+I spent a year as a Salesforce developer at a home renovation company, building the estimate, invoice and project management side of their system. That code is private, so Trueline is a from-scratch rebuild of the same workflow on a modern web stack, with invented rates, names and data.
+
+I built it with Claude Code. I described the workflow from that job, decided how the app should behave (business rules as pure, tested TypeScript, money in integer cents, totals derived instead of stored), and reviewed each feature as it was built. Every rule is covered by unit tests, and the main flows are checked with Playwright against a production build.
+
+The repo was published once the demo was finished, so the history starts there. Changes from here on land as smaller commits.
 
 ## Design
 
